@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halo Fitness - Everyday Workout</title>
+    <meta name="description" content="Join Halo Fitness to achieve your fitness goals with daily workouts and personalized plans.">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side (Form Section) -->
+        <div class="form-side">
+            <h1 id="main-heading">Welcome back!</h1>
+            <p id="sub-text">Glow Strong with Halo Fitness, Your Everyday Workout. Get started for free.</p>
+
+            <div class="form-content-wrapper"> 
+                <!-- Login Form -->
+                <form action="login.php" method="POST" id="login-form">
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                        <span class="password-toggle">
+                            <i class="fa-solid fa-eye-slash"></i>
+                        </span>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn login-btn">Login</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form action="signup.php" method="POST" id="signup-form" style="display:none;">
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="new_password" id="signup-password" placeholder="Password" required>
+                    </div>
+                    <div id="password-strength" style="display:none;"></div>
+                    <div class="input-group">
+                        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="btn login-btn">Sign Up</button>
+                </form>
+
+                <div class="divider">or continue with</div>
+
+                <div class="social-login">
+                    <button class="social-btn google-btn" aria-label="Continue with Google">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button class="social-btn apple-btn" aria-label="Continue with Apple">
+                        <i class="fab fa-apple"></i>
+                    </button>
+                    <button class="social-btn facebook-btn" aria-label="Continue with Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="register-text">
+                Not a member? <a href="#" id="toggle-signup">Register now</a>
+            </div>
+        </div>
+
+        <!-- Right Side (Illustration) -->
+        <div class="illustration-side">
+            <div class="illustration-content">
+                <div class="illustration-graphic">
+                    <img src="images/Untitled design (4).png" alt="Halo Fitness Everyday Workout Illustration">
+                </div>
+
+                <div class="tagline">
+                    Transform Your Body with Halo Fitness. Your Everyday Workout!
+                </div>
+
+                <div class="slider-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Password Strength Meter & Complexity Validation
+        const signupPassword = document.getElementById('signup-password');
+        const passwordStrength = document.getElementById('password-strength');
+        if (signupPassword) {
+            signupPassword.addEventListener('input', function() {
+                const val = signupPassword.value;
+                if (val.length === 0) {
+                    passwordStrength.style.display = 'none';
+                    passwordStrength.innerHTML = '';
+                    return;
+                }
+                passwordStrength.style.display = 'flex';
+                let score = 0;
+                let feedback = [];
+                if (val.length >= 12) score++;
+                if (/[A-Z]/.test(val)) score++;
+                if (/[a-z]/.test(val)) score++;
+                if (/[0-9]/.test(val)) score++;
+                if (/[^a-zA-Z0-9]/.test(val)) score++;
+
+                let strength = '';
+                let barClass = '';
+                let barWidth = '20%';
+                if (score <= 2) { strength = 'Weak'; barClass = 'strength-weak'; barWidth = '30%'; }
+                else if (score === 3) { strength = 'Medium'; barClass = 'strength-medium'; barWidth = '60%'; }
+                else if (score === 4) { strength = 'Strong'; barClass = 'strength-strong'; barWidth = '85%'; }
+                else if (score === 5) { strength = 'Very Strong'; barClass = 'strength-very-strong'; barWidth = '100%'; }
+
+                passwordStrength.innerHTML =
+                    `<span class='strength-label'>${strength}</span>` +
+                    `<div class='strength-bar'><div class='strength-bar-inner ${barClass}' style='width:${barWidth}'></div></div>` +
+                    (feedback.length ? `<span class='strength-feedback'>(${feedback.join(', ')})</span>` : '');
+            });
+        }
+        // Password Toggle Functionality
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const passwordInput = this.previousElementSibling;
+                const icon = this.querySelector('i');
+
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            });
+        });
+
+        // Toggle between Login and Signup forms
+        const toggleLink = document.getElementById('toggle-signup');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const mainHeading = document.getElementById('main-heading');
+        const subText = document.getElementById('sub-text');
+        const registerText = document.querySelector('.register-text');
+
+        toggleLink.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            if (loginForm.style.display === 'none') {
+                // Show Login form
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                toggleLink.textContent = 'Register now';
+                mainHeading.textContent = 'Welcome back!';
+                subText.textContent = 'Glow Strong with Halo. Get started for free.';
+                registerText.innerHTML = 'Not a member? <a href="#" id="toggle-signup">Register now</a>';
+            } else {
+                // Show Signup form
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                toggleLink.textContent = 'Login here';
+                mainHeading.textContent = 'Join Halo Fitness!';
+                subText.textContent = 'Create your account to start your fitness journey.';
+                registerText.innerHTML = 'Already have an account? <a href="#" id="toggle-signup">Login here</a>';
+            }
+
+            // Re-attach event listener to new link
+            document.getElementById('toggle-signup').addEventListener('click', arguments.callee);
+        });
+    </script>
+</body>
+</html>
